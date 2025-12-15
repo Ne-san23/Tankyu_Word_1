@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探究ワード</title>
+    <style>
+        /* 1. Google Fontsからフォントを読み込む設定 (UDフォントに近いデザイン) */
+        @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&display=swap');
+
+        /* --- CSS: デザイン設定 --- */
+        body {
+            font-family: 'Kiwi Maru', cursive; /* UDフォントに近いWebフォントを指定 */
+            text-align: center;
+            padding: 20px;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ★★★ タイトル (h1) のフォントサイズを大きく調整 ★★★ */
+        h1 {
+            color: #1a73e8;
+            margin-bottom: 40px;
+            font-size: 40px; /* 前回の 28px から 40px に変更 */
+            font-weight: 700;
+        }
+
+        /* ★★★ ワード表示 (wordDisplay) のフォントサイズを調整 ★★★ */
+        #wordDisplay {
+            font-size: 32px; /* タイトルより小さく、表示結果として目立つサイズ */
+            font-weight: 600;
+            margin: 40px 0;
+            padding: 40px 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80%;
+            max-width: 400px;
+            transition: transform 0.3s ease-out;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px #1a73e8;
+            transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+            margin-top: 30px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:active {
+            background-color: #3367d6;
+            box-shadow: 0 2px #1a73e8;
+            transform: translateY(2px);
+        }
+
+        #listInfo {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>探究ワード</h1>
+    
+    <div id="wordDisplay">
+        「Change!」ボタンを押してね
+    </div>
+    
+    <button onclick="pickRandomWord()">Change!</button>
+
+    <div id="listInfo">
+        全 <span id="wordCount">0</span> 個のワードからランダムに選ばれます。
+    </div>
+
+    <script>
+        // --- JavaScript: ロジック設定 ---
+        
+        // ★★★ 50個のワードリストをここに定義します ★★★
+        const wordList = [
+            "環境問題", "AIと未来", "SNSの影響", "食料自給率", "異文化理解", 
+            "貧困と格差", "地域活性化", "新しいエネルギー", "健康寿命", "宇宙開発",
+            "教育の未来", "働き方改革", "インフルエンサー", "少子高齢化", "ジェンダー平等", 
+            "サブスクリプション", "メタバース", "地方創生", "水資源の保全", "災害対策",
+            "幸福論", "デザイン思考", "ゲーム依存", "ネット犯罪", "持続可能な漁業",
+            "遺伝子組み換え", "アニマルウェルフェア", "スマートシティ", "観光振興", "伝統工芸",
+            "eスポーツ", "プログラミング教育", "無人レジ", "自動運転", "テレワーク",
+            "日本の強み", "文化財保護", "フードロス", "メンタルヘルス", "キャッシュレス",
+            "グローバル化", "政治参加", "フェイクニュース", "AI倫理", "国際協力",
+            "気候変動", "デジタルデバイド", "孤独問題", "地域の歴史", "ボランティア活動"
+        ]; // 例として50個のワードを初期設定しました。
+
+        // ページ読み込み時にワードの個数を表示する
+        document.getElementById('wordCount').textContent = wordList.length;
+
+        /**
+         * 50個のリストからランダムに1つを選び、画面に表示する
+         */
+        function pickRandomWord() {
+            if (wordList.length === 0) {
+                document.getElementById('wordDisplay').textContent = "リストが空です。コードを確認してください。";
+                return;
+            }
+
+            const listLength = wordList.length;
+            const randomIndex = Math.floor(Math.random() * listLength);
+            const selectedWord = wordList[randomIndex];
+            
+            const displayElement = document.getElementById('wordDisplay');
+            
+            // アニメーション効果
+            displayElement.style.transform = 'scale(0.9)';
+            displayElement.style.opacity = '0';
+
+            setTimeout(() => {
+                displayElement.textContent = selectedWord;
+                displayElement.style.transform = 'scale(1)';
+                displayElement.style.opacity = '1';
+            }, 200); 
+        }
+    </script>
+
+</body>
+</html>
